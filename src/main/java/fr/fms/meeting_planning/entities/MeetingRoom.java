@@ -1,12 +1,11 @@
 package fr.fms.meeting_planning.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
+import java.util.Collection;
 
 @Entity
 public class MeetingRoom {
@@ -18,4 +17,7 @@ public class MeetingRoom {
     @NotNull(message = "Capacity is required")
     @Min(value = 1, message = "Capacity must be at least 1")
     private int capacity;
+
+    @OneToMany(mappedBy = "reservation")
+    private Collection<Reservation> reservations;
 }
