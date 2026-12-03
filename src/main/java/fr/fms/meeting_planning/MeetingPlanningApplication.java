@@ -8,6 +8,9 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 @SpringBootApplication
 public class MeetingPlanningApplication implements CommandLineRunner {
     private final MeetingRoomRepository meetingRoomRepository;
@@ -22,4 +25,13 @@ public class MeetingPlanningApplication implements CommandLineRunner {
         SpringApplication.run(MeetingPlanningApplication.class, args);
     }
 
+    @Override
+    public void run(String... args) throws Exception {
+        MeetingRoom firstRoom = new MeetingRoom("A02", 6);
+        meetingRoomRepository.save(firstRoom);
+        reservationRepository.save(new Reservation(firstRoom,
+                LocalDate.of(2026, 12, 3),
+                LocalTime.of(9, 0, 0, 0),
+                LocalTime.of(10, 0, 0, 0)));
+    }
 }
