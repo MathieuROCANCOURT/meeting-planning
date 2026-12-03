@@ -12,6 +12,7 @@ public class MeetingRoom {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    @Column(unique=true)
     @NotBlank(message = "Name is required.")
     private String name;
     @NotNull(message = "Capacity is required")
