@@ -18,7 +18,7 @@ public class MeetingRoom {
     @Min(value = 1, message = "Capacity must be at least 1")
     private int capacity;
 
-    @OneToMany(mappedBy = "reservation")
+    @OneToMany(mappedBy = "room")
     private Collection<Reservation> reservations;
 
     public MeetingRoom() {
