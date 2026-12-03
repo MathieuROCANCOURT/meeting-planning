@@ -20,4 +20,13 @@ public class MeetingRoom {
 
     @OneToMany(mappedBy = "reservation")
     private Collection<Reservation> reservations;
+
+    public MeetingRoom() {
+
+    }
+
+    public MeetingRoom(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
 }
