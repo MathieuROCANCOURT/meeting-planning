@@ -21,4 +21,15 @@ public class Reservation {
     private LocalTime startHour;
     @NotNull(message = "End hour is required.")
     private LocalTime endHour;
+
+    public Reservation() {
+
+    }
+
+    public Reservation(MeetingRoom room, LocalDate date, LocalTime startHour, LocalTime endHour) {
+        this.room = room;
+        this.date = date;
+        this.startHour = startHour;
+        this.endHour = endHour;
+    }
 }
