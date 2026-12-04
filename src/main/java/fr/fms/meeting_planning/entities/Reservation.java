@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 @Entity
 public class Reservation {
@@ -31,6 +33,23 @@ public class Reservation {
         this.date = date;
         this.startHour = startHour;
         this.endHour = endHour;
+    }
+
+    public static void displayList(List<Reservation> reservationList) {
+        System.out.format("|%-11.11s|%-15.15s|%-10.10s|%-14.14s|%-12.12s|%-8.8s|%n", "IDENTIFIANT", "NOM DE LA SALLE", "DATE", "HEURE DE DÉBUT", "HEURE DE FIN", "CAPACITÉ");
+        for (Reservation reservation : reservationList) {
+            System.out.format("|%-11d|%-15.15s|%-10.10s|%-14.14s|%-12.12s|%8d|%n",
+                    reservation.getId(),
+                    reservation.getRoom().getName(),
+                    reservation.getDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+                    reservation.getStartHour().toString(),
+                    reservation.getEndHour().toString(),
+                    reservation.getRoom().getCapacity());
+        }
+    }
+
+    public static boolean checkStartBeforeEndHour(LocalTime startHour, LocalTime endHour) {
+        return startHour.isBefore(endHour);
     }
 
     public long getId() {
@@ -77,10 +96,6 @@ public class Reservation {
         } else {
             System.err.println("L'heure de fin doit être entre 8h01 et 18h00");
         }
-    }
-
-    public static boolean checkStartBeforeEndHour(LocalTime startHour, LocalTime endHour) {
-        return startHour.isBefore(endHour);
     }
 
     @Override
