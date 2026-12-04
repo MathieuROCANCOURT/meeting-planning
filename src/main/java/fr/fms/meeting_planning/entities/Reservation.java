@@ -78,4 +78,8 @@ public class Reservation {
             System.err.println("L'heure de fin doit être entre 8h01 et 18h00");
         }
     }
+
+    public static boolean checkStartBeforeEndHour(LocalTime startHour, LocalTime endHour) {
+        return startHour.isBefore(endHour);
+    }
 }
