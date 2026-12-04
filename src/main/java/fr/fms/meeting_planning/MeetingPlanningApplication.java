@@ -2,6 +2,7 @@ package fr.fms.meeting_planning;
 
 import fr.fms.meeting_planning.dao.MeetingRoomRepository;
 import fr.fms.meeting_planning.dao.ReservationRepository;
+import fr.fms.meeting_planning.entities.MeetingRoom;
 import fr.fms.meeting_planning.entities.Reservation;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
@@ -9,6 +10,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.domain.PageRequest;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -147,8 +151,25 @@ public class MeetingPlanningApplication implements CommandLineRunner {
                 case 2:
                     paginationDisplay(scannerUser);
                     break;
-                case 3:
+                case 3:{
+                    Reservation reservation = new Reservation();
+                    System.out.print("Quelle est la date de la réservation ? (JJ/MM/YYYY):");
+                    reservation.setDate(LocalDate.parse(scannerUser.nextLine(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                    System.out.print("Quelle est l'heure du début de réservation ? (HH:mm):");
+                    reservation.setStartHour(LocalTime.parse(scannerUser.nextLine()));
+                    System.out.print("Quelle est l'heure de fin de la réservation ? (HH:mm):");
+                    reservation.setEndHour(LocalTime.parse(scannerUser.nextLine()));
+
+                    System.out.print("Voici la liste des salles disponibles.\n");
+                    MeetingRoom.displayList(this.meetingRoomRepository.findAll());
+                    System.out.print("Quelle salle choisissez-vous ? (Saisir l'IDENTIFIANT)");
+                    long idRoom = scannerUser.nextLong();
+                    scannerUser.nextLine();
+
+                    reservation.setRoom(meetingRoomRepository.getMeetingRoomById(idRoom));
+                    reservationRepository.save(reservation);
                     break;
+                }
                 case 4:
                     break;
                 case 5:
@@ -172,6 +193,7 @@ public class MeetingPlanningApplication implements CommandLineRunner {
             }
         } while (choose != 12);
 
+        System.out.print("En revoir !!");
         System.exit(0);
     }
 }
