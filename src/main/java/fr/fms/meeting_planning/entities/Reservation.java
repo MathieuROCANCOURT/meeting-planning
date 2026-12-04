@@ -32,4 +32,50 @@ public class Reservation {
         this.startHour = startHour;
         this.endHour = endHour;
     }
+
+    public long getId() {
+        return id;
+    }
+
+    public MeetingRoom getRoom() {
+        return room;
+    }
+
+    public void setRoom(MeetingRoom room) {
+        this.room = room;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    public LocalTime getStartHour() {
+        return startHour;
+    }
+
+    public void setStartHour(LocalTime startHour) {
+        if (startHour.getHour() >= 8 && startHour.getHour() < 18) {
+            this.startHour = startHour;
+        } else {
+            System.err.println("L'heure de démarrage doit être entre 8h00 et 17h59");
+        }
+    }
+
+    public LocalTime getEndHour() {
+        return endHour;
+    }
+
+    public void setEndHour(LocalTime endHour) {
+        if ((endHour.getHour() >= 8 && endHour.getHour() < 18)
+                || (endHour.getHour() != 8 || endHour.getMinute() != 0)
+                || (endHour.getHour() == 18 && endHour.getMinute() == 0)) {
+            this.endHour = endHour;
+        } else {
+            System.err.println("L'heure de fin doit être entre 8h01 et 18h00");
+        }
+    }
 }
