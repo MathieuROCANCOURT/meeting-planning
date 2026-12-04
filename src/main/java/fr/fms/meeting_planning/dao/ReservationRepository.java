@@ -25,4 +25,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
                             @Param("room") MeetingRoom room);
 
     void deleteById(long id);
+
+    int countAllBy();
 }
