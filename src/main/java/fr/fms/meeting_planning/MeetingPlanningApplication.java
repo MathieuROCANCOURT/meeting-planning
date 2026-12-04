@@ -2,6 +2,7 @@ package fr.fms.meeting_planning;
 
 import fr.fms.meeting_planning.dao.MeetingRoomRepository;
 import fr.fms.meeting_planning.dao.ReservationRepository;
+import fr.fms.meeting_planning.entities.Reservation;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -29,7 +30,7 @@ public class MeetingPlanningApplication implements CommandLineRunner {
         Map<Integer, String> menu = new HashMap<>() {
         };
         menu.put(1, "Afficher toutes les réservations sans pagination");
-        menu.put(2, "Afficher tous les réservations avec pagination");
+        menu.put(2, "Afficher toutes les réservations avec pagination");
         menu.put(3, "Ajouter un réservation");
         menu.put(4, "Afficher un réservation");
         menu.put(5, "Supprimer un réservation");
@@ -51,12 +52,49 @@ public class MeetingPlanningApplication implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
-        MeetingRoom firstRoom = new MeetingRoom("A02", 6);
-        meetingRoomRepository.save(firstRoom);
-        reservationRepository.save(new Reservation(firstRoom,
-                LocalDate.of(2026, 12, 3),
-                LocalTime.of(9, 0, 0, 0),
-                LocalTime.of(10, 0, 0, 0)));*/
+    public void run(String @NonNull ... args) {
+        System.out.print("Bienvenue dans l'application de gestion des salles de réunion !!!\nQue souhaitez-vous faire ?\n");
+        Scanner scannerUser = new Scanner(System.in);
+
+        int choose;
+        do {
+            displayMenu();
+            System.out.print("Faites votre choix en tapant le nombre correspondant:");
+
+            choose = scannerUser.nextInt();
+            scannerUser.nextLine();
+
+            switch (choose) {
+                case 1:
+                    Reservation.displayList(this.reservationRepository.findAll());
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+                case 5:
+                    break;
+                case 6:
+                    break;
+                case 7:
+                    break;
+                case 8:
+                    break;
+                case 9:
+                    break;
+                case 10:
+                    break;
+                case 11:
+                    break;
+                case 12:
+                    break;
+                default:
+                    System.err.println("Votre saisie n'est pas valide.");
+            }
+        } while (choose != 12);
+
+        System.exit(0);
     }
 }
