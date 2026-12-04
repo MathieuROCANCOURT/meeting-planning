@@ -51,6 +51,20 @@ public class MeetingPlanningApplication implements CommandLineRunner {
         }
     }
 
+    private void paginationMenu() {
+        Map<String, String> menu = new HashMap<>() {
+        };
+        menu.put("EXIT", "pour sortir de la pagination.");
+        menu.put("PREV", "pour afficher la page précédente.");
+        menu.put("NEXT", "pour afficher la page suivant.");
+        menu.put("PAGE", "puis 7 pour afficher 7 articles par page (par défaut, c'est 5).");
+
+        for (Map.Entry<String, String> entry : menu.entrySet()) {
+            System.out.println(entry.getKey() + "\t" + entry.getValue());
+        }
+        System.out.println();
+    }
+
     @Override
     public void run(String @NonNull ... args) {
         System.out.print("Bienvenue dans l'application de gestion des salles de réunion !!!\nQue souhaitez-vous faire ?\n");
