@@ -171,6 +171,9 @@ public class MeetingPlanningApplication implements CommandLineRunner {
                     break;
                 }
                 case 4:
+                    System.out.print("Saisissez l'identifiant de la réservation:");
+                    System.out.print(this.reservationRepository.getReservationById(scannerUser.nextLong()) + "\n");
+                    scannerUser.nextLine();
                     break;
                 case 5:
                     break;
