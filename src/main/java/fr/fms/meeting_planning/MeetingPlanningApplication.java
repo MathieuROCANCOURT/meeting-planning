@@ -180,8 +180,34 @@ public class MeetingPlanningApplication implements CommandLineRunner {
                     this.reservationRepository.deleteById(scannerUser.nextLong());
                     scannerUser.nextLine();
                     break;
-                case 6:
+                case 6: {
+                    System.out.print("Saisissez l'identifiant de la réservation que vous souhaitez modifier:");
+                    Reservation reservation = this.reservationRepository.getReservationById(scannerUser.nextLong());
+                    System.out.print("Voici la réservation choisie:\n" + reservation + "\n");
+                    System.out.print("Quelle est la nouvelle date de la réservation (JJ/MM/YYYY)?");
+                    reservation.setDate(LocalDate.parse(scannerUser.nextLine(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+
+                    System.out.print("Quelle est la nouvelle heure du début de réservation ? (HH:mm):");
+                    reservation.setStartHour(LocalTime.parse(scannerUser.nextLine()));
+                    System.out.print("Quelle est la nouvelle heure de fin de la réservation ? (HH:mm):");
+                    reservation.setEndHour(LocalTime.parse(scannerUser.nextLine()));
+
+                    System.out.print("Voici la liste des salles disponibles.\n");
+                    MeetingRoom.displayList(this.meetingRoomRepository.findAll());
+                    System.out.print("Quelle est la nouvelle salle ? (Saisir l'IDENTIFIANT)");
+                    long idRoom = scannerUser.nextLong();
+                    scannerUser.nextLine();
+
+                    reservation.setRoom(meetingRoomRepository.getMeetingRoomById(idRoom));
+                    this.reservationRepository.updateCategoryById(
+                            reservation.getId(),
+                            reservation.getDate(),
+                            reservation.getStartHour(),
+                            reservation.getEndHour(),
+                            reservation.getRoom()
+                            );
                     break;
+                }
                 case 7:
                     break;
                 case 8:
