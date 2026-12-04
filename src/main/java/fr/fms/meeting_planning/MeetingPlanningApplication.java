@@ -176,6 +176,9 @@ public class MeetingPlanningApplication implements CommandLineRunner {
                     scannerUser.nextLine();
                     break;
                 case 5:
+                    System.out.print("Saisissez l'identifiant de la réservation que vous voulez supprimer:");
+                    this.reservationRepository.deleteById(scannerUser.nextLong());
+                    scannerUser.nextLine();
                     break;
                 case 6:
                     break;
