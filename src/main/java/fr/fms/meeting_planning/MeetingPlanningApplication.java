@@ -9,6 +9,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.domain.PageRequest;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -102,6 +103,28 @@ public class MeetingPlanningApplication implements CommandLineRunner {
             nbPage = afterCommand[0];
             pageSize = afterCommand[1];
         }
+    }
+
+    private int[] actionAfterInputUser(String inputUser, int nbPage, int pageSize) {
+        if (inputUser.equalsIgnoreCase("NEXT") && nbPage < (reservationRepository.countAllBy() - 1) / pageSize) {
+            nbPage++;
+        } else if (inputUser.equalsIgnoreCase("PREV") && nbPage != 0) {
+            nbPage--;
+        } else if (inputUser.toUpperCase().startsWith("PAGE")) {
+            if (inputUser.split(" ").length == 2) {
+                int numberUser = Integer.parseInt(Arrays.stream(inputUser.split(" ")).toArray()[1].toString());
+                if (numberUser > 0) {
+                    pageSize = numberUser;
+                    if (pageSize * nbPage >= reservationRepository.countAllBy() - 1) {
+                        nbPage = (reservationRepository.countAllBy() - 1) / pageSize;
+                    }
+                }
+            } else {
+                System.err.println("Erreur saisie utilisateur.");
+            }
+        }
+
+        return new int[]{nbPage, pageSize};
     }
 
     @Override
