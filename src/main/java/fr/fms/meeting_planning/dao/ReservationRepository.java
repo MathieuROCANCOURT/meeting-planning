@@ -12,6 +12,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
+    Reservation getReservationById(long id);
+
     @Transactional
     @Modifying
     @Query("UPDATE Reservation R " +
