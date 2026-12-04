@@ -100,12 +100,10 @@ public class Reservation {
 
     @Override
     public String toString() {
-        return "Reservation " +
-                "n°" + id +
-                ", salle " + room +
-                ", le" + date +
-                ", de" + startHour +
-                ", à" + endHour +
-                '}';
+        return "Reservation n°" + id +
+                " salle " + room.getName() +
+                ", le " + date +
+                " de " + startHour +
+                " à " + endHour + ".";
     }
 }
