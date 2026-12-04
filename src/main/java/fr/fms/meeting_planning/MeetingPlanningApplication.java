@@ -65,6 +65,20 @@ public class MeetingPlanningApplication implements CommandLineRunner {
         System.out.println();
     }
 
+    private void displayPage(int actualPage, int pageSize) {
+        int totalPage = (this.reservationRepository.countAllBy() - 1) / pageSize;
+
+        System.out.print("  PREV [");
+        for (int index = 0; index <= totalPage; index++) {
+            if (actualPage == index) {
+                System.out.print(" {" + index + "}");
+            } else {
+                System.out.print("  " + index);
+            }
+        }
+        System.out.print(" ] NEXT\n");
+    }
+
     @Override
     public void run(String @NonNull ... args) {
         System.out.print("Bienvenue dans l'application de gestion des salles de réunion !!!\nQue souhaitez-vous faire ?\n");
