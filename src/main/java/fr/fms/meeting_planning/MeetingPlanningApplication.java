@@ -145,6 +145,7 @@ public class MeetingPlanningApplication implements CommandLineRunner {
                     Reservation.displayList(this.reservationRepository.findAll());
                     break;
                 case 2:
+                    paginationDisplay(scannerUser);
                     break;
                 case 3:
                     break;
