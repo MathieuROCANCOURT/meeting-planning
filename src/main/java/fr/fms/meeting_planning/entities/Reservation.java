@@ -82,4 +82,15 @@ public class Reservation {
     public static boolean checkStartBeforeEndHour(LocalTime startHour, LocalTime endHour) {
         return startHour.isBefore(endHour);
     }
+
+    @Override
+    public String toString() {
+        return "Reservation " +
+                "n°" + id +
+                ", salle " + room +
+                ", le" + date +
+                ", de" + startHour +
+                ", à" + endHour +
+                '}';
+    }
 }
