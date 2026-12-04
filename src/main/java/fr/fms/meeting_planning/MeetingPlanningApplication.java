@@ -7,6 +7,7 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.domain.PageRequest;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -77,6 +78,30 @@ public class MeetingPlanningApplication implements CommandLineRunner {
             }
         }
         System.out.print(" ] NEXT\n");
+    }
+
+    private void paginationDisplay(Scanner scanner) {
+        int nbPage = 0;
+        int pageSize = 5;
+        String inputUser = "";
+
+        this.paginationMenu();
+
+        while (!inputUser.equalsIgnoreCase("EXIT")) {
+            if (inputUser.equalsIgnoreCase("MENU")) {
+                this.paginationMenu();
+            } else {
+                Reservation.displayList(this.reservationRepository.findAll(PageRequest.of(nbPage, pageSize)).getContent());
+                this.displayPage(nbPage, pageSize);
+            }
+
+            System.out.print("Tapez MENU pour Afficher le menu de pagination.");
+            inputUser = scanner.nextLine();
+
+            int[] afterCommand = actionAfterInputUser(inputUser, nbPage, pageSize);
+            nbPage = afterCommand[0];
+            pageSize = afterCommand[1];
+        }
     }
 
     @Override
