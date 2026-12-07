@@ -10,9 +10,12 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
     Reservation getReservationById(long id);
+
+    List<Reservation> findByRoom_Name(String room);
 
     @Transactional
     @Modifying
